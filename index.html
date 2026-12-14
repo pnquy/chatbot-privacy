@@ -1,0 +1,13 @@
+from fastapi.responses import HTMLResponse as _PrivacyHTMLResponse
+
+@app.get("/privacy", response_class=_PrivacyHTMLResponse, summary="Trang Chính sách quyền riêng tư cho Meta App")
+def privacy_policy():
+    return """<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="utf-8"><title>Chính sách quyền riêng tư - Trợ lý AI</title></head>
+<body style="font-family:sans-serif;max-width:760px;margin:40px auto;line-height:1.6;padding:0 16px;">
+    <h2>Chính sách quyền riêng tư &amp; Bảo vệ dữ liệu</h2>
+    <p>Hệ thống Trợ lý AI tự động chỉ sử dụng nội dung tin nhắn và mã định danh phiên chat (PSID) để phản hồi câu hỏi tra cứu thông tin, hỗ trợ đào tạo và hành chính.</p>
+    <p>Chúng tôi không bán, chia sẻ hoặc khai thác dữ liệu hội thoại cho bên thứ ba. Người dùng có thể hủy liên kết tài khoản bất kỳ lúc nào bằng lệnh <code>/unlink</code>.</p>
+</body>
+</html>"""
